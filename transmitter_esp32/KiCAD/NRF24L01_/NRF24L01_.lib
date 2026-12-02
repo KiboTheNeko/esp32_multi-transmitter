@@ -1,0 +1,31 @@
+EESchema-LIBRARY Version 2.3
+#encoding utf-8
+#(c) SnapEDA 2016 (snapeda.com)
+#This work is licensed under a Creative Commons Attribution-ShareAlike 4.0 International License (CC BY-SA) with Design Exception 1.0
+#
+# NRF24L01_
+#
+DEF NRF24L01_ U 0 40 N Y 1 L N
+F0 "U" -501 501 50 H V L BNN
+F1 "NRF24L01_" 0 0 50 H I L BNN
+F2 "NRF24L01-PCB-AERIAL" 0 0 50 H I L BNN
+F3 "https://s3.amazonaws.com/snapeda/datasheet/NRF24L01__Nordic_Semiconductor.pdf" 0 0 50 H I L BNN
+F4 "https://s3.amazonaws.com/snapeda/datasheet/NRF24L01__Nordic_Semiconductor.pdf" 0 0 50 H I L BNN "DATASHEET_URL"
+F5 "IC RF TxRx Only General ISM > 1GHz  2.4GHz 20-VFQFN Exposed Pad" 0 0 50 H I L BNN "DESCRIPTION"
+F6 "Nordic Semiconductor" 0 0 50 H I L BNN "MANUFACTURER"
+F7 "NRF24L01+" 0 0 50 H I L BNN "MPN"
+F8 "https://www.snapeda.com/parts/NRF24L01+/Nordic+Power/view-part/" 0 0 50 H I L BNN "SOURCE_URL"
+DRAW
+S -500 -400 500 400 0 0 10 f
+X GND P$1 -700 300 200 R 40 40 0 0 W 
+X VCC P$2 -700 100 200 R 40 40 0 0 W 
+X CE P$3 -700 -100 200 R 40 40 0 0 B 
+X CSN P$4 -700 -300 200 R 40 40 0 0 B 
+X SCK P$5 700 300 200 L 40 40 0 0 B 
+X MOSI P$6 700 100 200 L 40 40 0 0 B 
+X MISO P$7 700 -100 200 L 40 40 0 0 B 
+X IRQ P$8 700 -300 200 L 40 40 0 0 B 
+ENDDRAW
+ENDDEF
+#
+# End Library

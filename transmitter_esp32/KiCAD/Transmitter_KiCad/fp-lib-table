@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "Transmitter")(type "KiCad")(uri "${KIPRJMOD}/Transmitter.pretty")(options "")(descr "Project-local transmitter footprints"))
+)

@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ESP32 Multi-TX // MQTT Telemetry</title>
+  <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+  <style>
+    :root {
+      --bg: #07090f;
+      --glass: rgba(18, 24, 38, 0.65);
+      --border: rgba(148, 163, 184, 0.16);
+      --green: #00ff9d;
+      --blue: #00d4ff;
+      --purple: #a855f7;
+      --red: #ff3b5c;
+      --text: #e2e8f0;
+      --muted: #64748b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'JetBrains Mono', 'Fira Code', monospace;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(168, 85, 247, 0.14), transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(0, 212, 255, 0.12), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .glass-card {
+      background: var(--glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+    }
+
+    /* Header & Connection Bar */
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .title-group h1 {
+      font-size: 1.15rem;
+      letter-spacing: 0.06em;
+      color: var(--green);
+    }
+
+    .title-group span {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .conn-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    input[type="text"] {
+      background: rgba(7, 9, 15, 0.8);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 10px;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      outline: none;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--blue);
+    }
+
+    button {
+      background: rgba(0, 212, 255, 0.15);
+      border: 1px solid var(--blue);
+      color: var(--blue);
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    button:hover {
+      background: var(--blue);
+      color: #07090f;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      border: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.35);
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--red);
+      box-shadow: 0 0 8px var(--red);
+    }
+
+    .dot.connected {
+      background: var(--green);
+      box-shadow: 0 0 10px var(--green);
+    }
+
+    /* Main Grid */
+    .grid-main {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+    }
+
+    .card-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Joystick Reticle */
+    .joy-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .reticle {
+      position: relative;
+      width: 170px;
+      height: 170px;
+      border-radius: 10px;
+      background: rgba(7, 9, 15, 0.75);
+      border: 1px solid var(--border);
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.12) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.12) 1px, transparent 1px);
+      background-size: 50% 50%;
+    }
+
+    .reticle::before, .reticle::after {
+      content: "";
+      position: absolute;
+      background: rgba(0, 212, 255, 0.25);
+    }
+
+    .reticle::before { top: 50%; left: 0; right: 0; height: 1px; }
+    .reticle::after  { left: 50%; top: 0; bottom: 0; width: 1px; }
+
+    .stick-dot {
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 12px var(--green);
+      transform: translate(-50%, -50%);
+      left: 50%;
+      top: 50%;
+      transition: left 0.03s linear, top 0.03s linear;
+    }
+
+    .stick-dot.pressed {
+      background: var(--purple);
+      box-shadow: 0 0 14px var(--purple);
+      transform: translate(-50%, -50%) scale(1.25);
+    }
+
+    .axis-readout {
+      display: flex;
+      gap: 16px;
+      font-size: 0.85rem;
+    }
+
+    .axis-readout span { color: var(--blue); }
+
+    /* D-Pad & Switches */
+    .dpad {
+      display: grid;
+      grid-template-columns: repeat(3, 52px);
+      grid-template-rows: repeat(3, 44px);
+      gap: 6px;
+      justify-content: center;
+      margin: 10px 0 16px;
+    }
+
+    .key {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      background: rgba(7, 9, 15, 0.75);
+      border: 1px solid var(--border);
+      font-size: 0.75rem;
+      color: var(--muted);
+      transition: all 0.08s ease;
+    }
+
+    .key.active {
+      background: rgba(0, 255, 157, 0.18);
+      border-color: var(--green);
+      color: var(--green);
+      box-shadow: 0 0 12px rgba(0, 255, 157, 0.35);
+    }
+
+    .sw-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    .badge {
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      border: 1px solid var(--border);
+      background: rgba(7, 9, 15, 0.75);
+      color: var(--muted);
+    }
+
+    .badge.on {
+      border-color: var(--purple);
+      background: rgba(168, 85, 247, 0.2);
+      color: #e9d5ff;
+      box-shadow: 0 0 10px rgba(168, 85, 247, 0.35);
+    }
+
+    /* Potentiometer & Encoder */
+    .meter-track {
+      width: 100%;
+      height: 16px;
+      background: rgba(7, 9, 15, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 8px 0 16px;
+    }
+
+    .meter-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--purple), var(--blue), var(--green));
+      transition: width 0.05s linear;
+    }
+
+    .big-num {
+      font-size: 1.8rem;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Stats & Raw Log */
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+    }
+
+    .stat-item {
+      background: rgba(7, 9, 15, 0.6);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+
+    .stat-item .k { font-size: 0.7rem; color: var(--muted); }
+    .stat-item .v { font-size: 1.05rem; color: var(--blue); margin-top: 4px; }
+
+    .raw-box {
+      font-size: 0.78rem;
+      color: var(--green);
+      background: rgba(7, 9, 15, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Bar -->
+    <div class="glass-card header">
+      <div class="title-group">
+        <h1>ESP32 MULTI-TX // MQTT TELEMETRY</h1>
+        <span>Protocol: JSON over WebSockets (16B Struct Mirror)</span>
+      </div>
+      <div class="conn-controls">
+        <input type="text" id="brokerUrl" value="wss://broker.hivemq.com:8884/mqtt" size="30" title="Broker WS/WSS URL" />
+        <input type="text" id="topicInput" value="kibo/rc/telemetry" size="18" title="MQTT Topic" />
+        <button id="btnConnect">Reconnect</button>
+        <div class="status-pill">
+          <div class="dot" id="statusDot"></div>
+          <span id="statusText">Disconnected</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Primary Controls Grid -->
+    <div class="grid-main">
+      <!-- Joystick 1 -->
+      <div class="glass-card">
+        <div class="card-label">
+          <span>Joystick 1 (Left)</span>
+          <span class="badge" id="badgeJ1SW">J1_SW</span>
+        </div>
+        <div class="joy-wrap">
+          <div class="reticle"><div class="stick-dot" id="dotJ1"></div></div>
+          <div class="axis-readout">
+            <div>X: <span id="valJ1X">2048</span></div>
+            <div>Y: <span id="valJ1Y">2048</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Joystick 2 -->
+      <div class="glass-card">
+        <div class="card-label">
+          <span>Joystick 2 (Right)</span>
+          <span class="badge" id="badgeJ2SW">J2_SW</span>
+        </div>
+        <div class="joy-wrap">
+          <div class="reticle"><div class="stick-dot" id="dotJ2"></div></div>
+          <div class="axis-readout">
+            <div>X: <span id="valJ2X">2048</span></div>
+            <div>Y: <span id="valJ2Y">2048</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- D-Pad & Switches -->
+      <div class="glass-card">
+        <div class="card-label">
+          <span>4-Way D-Pad & Switches</span>
+          <span id="valBtnHex" style="color: var(--blue);">0x00</span>
+        </div>
+        <div class="dpad">
+          <div></div>
+          <div class="key" id="keyUp">UP</div>
+          <div></div>
+          <div class="key" id="keyLeft">LEFT</div>
+          <div class="key" id="keyCenter" style="font-size:0.65rem;">PAD</div>
+          <div class="key" id="keyRight">RIGHT</div>
+          <div></div>
+          <div class="key" id="keyDown">DOWN</div>
+          <div></div>
+        </div>
+        <div class="sw-row">
+          <div class="badge" id="badgeToggle">TOGGLE: OFF</div>
+          <div class="badge" id="badgeReserved">RESERVED: OFF</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Aux Controls: Potentiometer & Encoder -->
+    <div class="grid-main">
+      <div class="glass-card">
+        <div class="card-label">
+          <span>Potentiometer (ADC1_CH0 / GPIO 36)</span>
+          <span id="valPotPct" style="color: var(--green);">0%</span>
+        </div>
+        <div class="meter-track"><div class="meter-fill" id="potFill"></div></div>
+        <div class="big-num" id="valPot">0</div>
+      </div>
+
+      <div class="glass-card">
+        <div class="card-label">
+          <span>Rotary Encoder (Trim / Aux)</span>
+          <span style="color: var(--muted);">ISR Signed 16-bit</span>
+        </div>
+        <div class="big-num" id="valEnc">0</div>
+      </div>
+    </div>
+
+    <!-- Telemetry Link Metrics -->
+    <div class="glass-card">
+      <div class="card-label"><span>Link Diagnostics</span></div>
+      <div class="stats-bar" style="margin-bottom: 12px;">
+        <div class="stat-item"><div class="k">SEQUENCE ID</div><div class="v" id="statSeq">0</div></div>
+        <div class="stat-item"><div class="k">PACKET RATE</div><div class="v" id="statHz">0 Hz</div></div>
+        <div class="stat-item"><div class="k">TOTAL RX</div><div class="v" id="statTotal">0</div></div>
+        <div class="stat-item"><div class="k">DROPPED SEQ</div><div class="v" id="statDrop">0</div></div>
+      </div>
+      <div class="raw-box" id="rawPayload">Waiting for telemetry packets...</div>
+    </div>
+  </div>
+
+  <script>
+    let client = null;
+    let totalRx = 0;
+    let droppedPackets = 0;
+    let lastSeq = null;
+    let rxWindowCount = 0;
+
+    const el = (id) => document.getElementById(id);
+
+    // Update packet rate (Hz) once per second
+    setInterval(() => {
+      el('statHz').textContent = `${rxWindowCount} Hz`;
+      rxWindowCount = 0;
+    }, 1000);
+
+    function setConnectedUI(connected, label) {
+      el('statusDot').classList.toggle('connected', connected);
+      el('statusText').textContent = label;
+    }
+
+    function updateJoystick(dotId, xId, yId, rawX, rawY, pressed) {
+      const clampedX = Math.max(0, Math.min(4095, Number(rawX) || 0));
+      const clampedY = Math.max(0, Math.min(4095, Number(rawY) || 0));
+
+      const pctX = (clampedX / 4095) * 100;
+      const pctY = (1 - clampedY / 4095) * 100; // Invert Y so 4095 is top
+
+      const dot = el(dotId);
+      dot.style.left = `${pctX}%`;
+      dot.style.top = `${pctY}%`;
+      dot.classList.toggle('pressed', pressed);
+
+      el(xId).textContent = clampedX;
+      el(yId).textContent = clampedY;
+    }
+
+    function handlePayload(rawStr) {
+      el('rawPayload').textContent = rawStr;
+      let d;
+      try {
+        d = JSON.parse(rawStr);
+      } catch {
+        return;
+      }
+
+      totalRx++;
+      rxWindowCount++;
+
+      // Track rolling uint8_t sequence gaps
+      if (lastSeq !== null) {
+        const expected = (lastSeq + 1) & 0xFF;
+        if (d.seq !== expected) {
+          const gap = (d.seq - expected + 256) & 0xFF;
+          if (gap < 100) droppedPackets += gap;
+        }
+      }
+      lastSeq = d.seq;
+
+      const btn = Number(d.btn) || 0;
+      const toggleOn = Boolean(btn & (1 << 0));
+      const j1Sw     = Boolean(btn & (1 << 1));
+      const j2Sw     = Boolean(btn & (1 << 2));
+      const reserved = Boolean(btn & (1 << 3));
+      const up       = Boolean(btn & (1 << 4));
+      const down     = Boolean(btn & (1 << 5));
+      const left     = Boolean(btn & (1 << 6));
+      const right    = Boolean(btn & (1 << 7));
+
+      // Joysticks
+      updateJoystick('dotJ1', 'valJ1X', 'valJ1Y', d.j1x, d.j1y, j1Sw);
+      updateJoystick('dotJ2', 'valJ2X', 'valJ2Y', d.j2x, d.j2y, j2Sw);
+
+      // Potentiometer
+      const potVal = Math.max(0, Math.min(4095, Number(d.pot) || 0));
+      const potPct = ((potVal / 4095) * 100).toFixed(1);
+      el('valPot').textContent = potVal;
+      el('valPotPct').textContent = `${potPct}%`;
+      el('potFill').style.width = `${potPct}%`;
+
+      // Encoder
+      el('valEnc').textContent = d.enc ?? 0;
+
+      // D-Pad & Switches
+      el('keyUp').classList.toggle('active', up);
+      el('keyDown').classList.toggle('active', down);
+      el('keyLeft').classList.toggle('active', left);
+      el('keyRight').classList.toggle('active', right);
+
+      el('badgeJ1SW').classList.toggle('on', j1Sw);
+      el('badgeJ2SW').classList.toggle('on', j2Sw);
+      const reservedEl = el('badgeReserved');
+      reservedEl.classList.toggle('on', reserved);
+      reservedEl.textContent = reserved ? 'RESERVED: ON' : 'RESERVED: OFF';
+
+      const toggleEl = el('badgeToggle');
+      toggleEl.classList.toggle('on', toggleOn);
+      toggleEl.textContent = toggleOn ? 'TOGGLE: ON' : 'TOGGLE: OFF';
+
+      el('valBtnHex').textContent = '0x' + btn.toString(16).padStart(2, '0').toUpperCase();
+
+      // Diagnostics
+      el('statSeq').textContent = d.seq ?? 0;
+      el('statTotal').textContent = totalRx;
+      el('statDrop').textContent = droppedPackets;
+    }
+
+    function connectBroker() {
+      if (client) {
+        client.end(true);
+        client = null;
+      }
+
+      const url = el('brokerUrl').value.trim();
+      const topic = el('topicInput').value.trim();
+
+      totalRx = 0;
+      droppedPackets = 0;
+      lastSeq = null;
+      setConnectedUI(false, 'Connecting...');
+
+      client = mqtt.connect(url, {
+        clientId: 'KiboDash-' + Math.random().toString(16).slice(2, 8),
+        clean: true,
+        reconnectPeriod: 2000
+      });
+
+      client.on('connect', () => {
+        setConnectedUI(true, 'Connected');
+        client.subscribe(topic);
+      });
+
+      client.on('reconnect', () => setConnectedUI(false, 'Reconnecting...'));
+      client.on('error', () => setConnectedUI(false, 'Error'));
+      client.on('close', () => setConnectedUI(false, 'Disconnected'));
+
+      client.on('message', (_topic, payload) => {
+        handlePayload(payload.toString());
+      });
+    }
+
+    el('btnConnect').addEventListener('click', connectBroker);
+    connectBroker();
+  </script>
+</body>
+</html>
