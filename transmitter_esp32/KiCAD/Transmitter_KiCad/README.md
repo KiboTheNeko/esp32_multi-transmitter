@@ -68,4 +68,4 @@ Transmitter_KiCad/
 - [x] assembly_3d.png
 
 ## License
-Proprietary — internal use only.
+This project is licensed under the MIT License; see the repository-root [LICENSE](../../../LICENSE). Third-party materials retain their own license terms.

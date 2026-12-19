@@ -45,3 +45,7 @@ Copy `transmitter_esp32/include/secrets.example.h` to `transmitter_esp32/include
 ## Video
 
 YouTube video: _Add the video link here._
+
+## License
+
+Unless a file states otherwise, this project is licensed under the MIT License; see [LICENSE](./LICENSE). Third-party materials retain their own license terms. For example, [NRF24L01_.lib](./transmitter_esp32/KiCAD/NRF24L01_/NRF24L01_.lib) declares CC BY-SA 4.0 with Design Exception 1.0.
