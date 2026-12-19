@@ -1,52 +1,37 @@
-Reference,Value,Footprint,Description,Quantity
-C_RADIO,47uF-6V3,CP_Radial_D5.0mm_P2.00mm,"Polarised electrolytic capacitor, pin 1 = positive",1
-C_RADIO_HF,100nF-50V,C_0603_1608Metric,Ceramic capacitor 0603,1
-D_LINK,LED-Green-0805,LED_0805_2012Metric,"LED 0805, pin 1 = cathode (K), pin 2 = anode (A)",1
-D_TX,LED-Red-0805,LED_0805_2012Metric,"LED 0805, pin 1 = cathode (K), pin 2 = anode (A)",1
-H1,M3-Hole,MountingHole_3.2mm_M3,"M3 mounting hole, 3.2 mm drill",1
-H2,M3-Hole,MountingHole_3.2mm_M3,"M3 mounting hole, 3.2 mm drill",1
-H3,M3-Hole,MountingHole_3.2mm_M3,"M3 mounting hole, 3.2 mm drill",1
-H4,M3-Hole,MountingHole_3.2mm_M3,"M3 mounting hole, 3.2 mm drill",1
-J1,KY-023-Joystick,Joystick_KY023_1x5_Socketed,"Dual-axis analog joystick breakout (KY-023 style), socketed",1
-J2,KY-023-Joystick,Joystick_KY023_1x5_Socketed,"Dual-axis analog joystick breakout (KY-023 style), socketed",1
-J_ENC,KY-040-Encoder,Encoder_KY040_1x5_Socketed,"Rotary encoder breakout (KY-040 style), push switch unused, socketed",1
-J_OLED,OLED-0.96-I2C,OLED_096_I2C_1x4_Socketed,"0.96 inch 128x64 I2C OLED module, socketed",1
-J_POT,RV-10K-Module,Potentiometer_Module_1x3_Socketed,"10k single-turn potentiometer module, 3-pin, socketed",1
-J_RADIO,nRF24L01+,NRF24L01_FullSize_2x4_Socketed,"nRF24L01+ 2.4 GHz transceiver module, full-size 2x4, socketed",1
-R_J1SW,10K,R_0805_2012Metric,Resistor 0805,1
-R_LINK,330R,R_0805_2012Metric,Resistor 0805,1
-R_TX,330R,R_0805_2012Metric,Resistor 0805,1
-SW_DOWN,SW-6mm-Tactile,TS01_66_73_Tactile_Switch,"Momentary tactile pushbutton, 6x6 mm, 4-pin (2x2)",1
-SW_LEFT,SW-6mm-Tactile,TS01_66_73_Tactile_Switch,"Momentary tactile pushbutton, 6x6 mm, 4-pin (2x2)",1
-SW_RIGHT,SW-6mm-Tactile,TS01_66_73_Tactile_Switch,"Momentary tactile pushbutton, 6x6 mm, 4-pin (2x2)",1
-SW_TOGGLE,SW-SPDT-Toggle,CK_7103MD9V3BE_Toggle,"SPDT PC-mount toggle switch, COM/NO/NC",1
-SW_UP,SW-6mm-Tactile,TS01_66_73_Tactile_Switch,"Momentary tactile pushbutton, 6x6 mm, 4-pin (2x2)",1
-TP_3V3,TP-1.5mm,TestPoint_1.5mm,Test point / probe pad,1
-TP_CE,TP-1.5mm,TestPoint_1.5mm,Test point / probe pad,1
-TP_CSN,TP-1.5mm,TestPoint_1.5mm,Test point / probe pad,1
-TP_GND,TP-1.5mm,TestPoint_1.5mm,Test point / probe pad,1
-TP_MISO,TP-1.5mm,TestPoint_1.5mm,Test point / probe pad,1
-TP_MOSI,TP-1.5mm,TestPoint_1.5mm,Test point / probe pad,1
-TP_SCK,TP-1.5mm,TestPoint_1.5mm,Test point / probe pad,1
-TP_SCL,TP-1.5mm,TestPoint_1.5mm,Test point / probe pad,1
-TP_SDA,TP-1.5mm,TestPoint_1.5mm,Test point / probe pad,1
-U1,ESP32-DevKit-V1-30P,ESP32_DOIT_DevKit_V1_30P_Socketed,"DOIT ESP32 DevKit V1, 30-pin variant, socketed",1
-
-# Summary by Value+Footprint
-Value,Footprint,Qty
-100nF-50V,C_0603_1608Metric,1
-10K,R_0805_2012Metric,1
-330R,R_0805_2012Metric,2
-47uF-6V3,CP_Radial_D5.0mm_P2.00mm,1
-ESP32-DevKit-V1-30P,ESP32_DOIT_DevKit_V1_30P_Socketed,1
-KY-023-Joystick,Joystick_KY023_1x5_Socketed,2
-KY-040-Encoder,Encoder_KY040_1x5_Socketed,1
-LED-Green-0805,LED_0805_2012Metric,1
-LED-Red-0805,LED_0805_2012Metric,1
-M3-Hole,MountingHole_3.2mm_M3,4
-OLED-0.96-I2C,OLED_096_I2C_1x4_Socketed,1
-RV-10K-Module,Potentiometer_Module_1x3_Socketed,1
-SW-6mm-Tactile,TS01_66_73_Tactile_Switch,4
-SW-SPDT-Toggle,CK_7103MD9V3BE_Toggle,1
-TP-1.5mm,TestPoint_1.5mm,9
-nRF24L01+,NRF24L01_FullSize_2x4_Socketed,1
+"Refs","Value","Footprint","Qty","DNP"
+"C1","47uF/6.3V","Transmitter:CP_Radial_D5.0mm_P2.00mm","1",""
+"C2","100nF","Transmitter:C_Disc_D5.0mm_W2.5mm_P5.00mm","1",""
+"C3","100nF","Transmitter:C_Disc_D5.0mm_W2.5mm_P5.00mm","1",""
+"C4","100nF","Transmitter:C_Disc_D5.0mm_W2.5mm_P5.00mm","1",""
+"C5","100nF","Transmitter:C_Disc_D5.0mm_W2.5mm_P5.00mm","1",""
+"C6","100nF","Transmitter:C_Disc_D5.0mm_W2.5mm_P5.00mm","1",""
+"D1","Green","Transmitter:LED_D3.0mm","1",""
+"D2","Red","Transmitter:LED_D3.0mm","1",""
+"H1","MountingHole_M3","Transmitter:MountingHole_3.2mm_M3","1",""
+"H2","MountingHole_M3","Transmitter:MountingHole_3.2mm_M3","1",""
+"H3","MountingHole_M3","Transmitter:MountingHole_3.2mm_M3","1",""
+"H4","MountingHole_M3","Transmitter:MountingHole_3.2mm_M3","1",""
+"J1","Joystick_KY-023","Transmitter:Joystick_KY023_1x5_Socketed","1",""
+"J2","Joystick_KY-023","Transmitter:Joystick_KY023_1x5_Socketed","1",""
+"J3","nRF24L01+","NRF24L01_:NRF24L01-PCB-AERIAL","1",""
+"J4","DM-OLED096-636","DM-OLED096-636:MODULE_DM-OLED096-636","1",""
+"J5","PEC11R-4120F-S0018","PEC11R-4120F-S0018:XDCR_PEC11R-4120F-S0018","1",""
+"J6","Potentiometer_Module","Transmitter:Potentiometer_Module_1x3_Socketed","1",""
+"R1","330","Transmitter:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal","1",""
+"R2","330","Transmitter:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal","1",""
+"R3","10k","Transmitter:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal","1",""
+"SW1","UP","Transmitter:TS01_66_73_Tactile_Switch","1",""
+"SW2","DOWN","Transmitter:TS01_66_73_Tactile_Switch","1",""
+"SW3","LEFT","Transmitter:TS01_66_73_Tactile_Switch","1",""
+"SW4","RIGHT","Transmitter:TS01_66_73_Tactile_Switch","1",""
+"SW5","S1","Transmitter:CK_7103MD9V3BE_Toggle","1",""
+"TP1","3V3","Transmitter:TestPoint_1.5mm","1",""
+"TP2","GND","Transmitter:TestPoint_1.5mm","1",""
+"TP3","SCK","Transmitter:TestPoint_1.5mm","1",""
+"TP4","MOSI","Transmitter:TestPoint_1.5mm","1",""
+"TP5","MISO","Transmitter:TestPoint_1.5mm","1",""
+"TP6","CSN","Transmitter:TestPoint_1.5mm","1",""
+"TP7","CE","Transmitter:TestPoint_1.5mm","1",""
+"TP8","SDA","Transmitter:TestPoint_1.5mm","1",""
+"TP9","SCL","Transmitter:TestPoint_1.5mm","1",""
+"U1","ESP32-DEVKITS","ESP32-DEVKITS:MODULE_ESP32-DEVKITS","1",""

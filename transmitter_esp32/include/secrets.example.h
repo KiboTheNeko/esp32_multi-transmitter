@@ -1,7 +1,7 @@
 #pragma once
 
-#define WIFI_SSID "Nafis"
-#define WIFI_PASS "20171003"
+#define WIFI_SSID "YOUR_WIFI_SSID"
+#define WIFI_PASS "YOUR_WIFI_PASSWORD"
 #define MQTT_BROKER "broker.hivemq.com"
 #define MQTT_PORT 1883
 #define MQTT_TOPIC "kibo/rc/telemetry"

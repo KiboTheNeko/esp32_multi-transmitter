@@ -1,4 +1,7 @@
 (sym_lib_table
   (version 7)
   (lib (name "Transmitter")(type "KiCad")(uri "${KIPRJMOD}/Transmitter.kicad_sym")(options "")(descr "Project-local transmitter symbols"))
+  (lib (name "ESP32-DEVKITS")(type "KiCad")(uri "${KIPRJMOD}/../ESP32-DEVKITS/ESP32-DEVKITS.kicad_sym")(options "")(descr "ESP32 DevKit V1 38-pin"))
+  (lib (name "DM-OLED096-636")(type "KiCad")(uri "${KIPRJMOD}/../DM-OLED096-636/DM-OLED096-636.kicad_sym")(options "")(descr "DM-OLED096-636 0.96 inch I2C OLED"))
+  (lib (name "PEC11R-4120F-S0018")(type "KiCad")(uri "${KIPRJMOD}/../PEC11R-4120F-S0018/PEC11R-4120F-S0018.kicad_sym")(options "")(descr "Bourns PEC11R-4120F-S0018 encoder"))
 )

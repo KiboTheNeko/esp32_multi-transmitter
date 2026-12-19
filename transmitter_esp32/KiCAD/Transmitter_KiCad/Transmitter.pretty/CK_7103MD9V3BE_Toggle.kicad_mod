@@ -27,8 +27,4 @@
     (stroke (width 0.12) (type solid)) (fill none) (layer "F.SilkS"))
   (fp_rect (start -7.0000 -5.0000) (end 7.0000 6.2000)
     (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd"))
-  (model "${KIPRJMOD}/Transmitter.3dshapes/CK_7103MD9V3BE.step"
-    (offset (xyz 0 0 0.0000))
-    (scale (xyz 1 1 1))
-    (rotate (xyz 0 0 0)))
 )

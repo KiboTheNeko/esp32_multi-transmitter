@@ -29,8 +29,4 @@
     (stroke (width 0.12) (type solid)) (fill none) (layer "F.SilkS"))
   (fp_rect (start -4.3000 -4.3000) (end 4.3000 4.3000)
     (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd"))
-  (model "${KIPRJMOD}/Transmitter.3dshapes/TS01_66_73.step"
-    (offset (xyz 0 0 0.0000))
-    (scale (xyz 1 1 1))
-    (rotate (xyz 0 0 0)))
 )
