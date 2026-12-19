@@ -5,7 +5,7 @@ A multi-protocol RC transmitter project built around an ESP32 DevKit. The firmwa
 
 ## Video
 
-YouTube video: _Coming Soon._
+YouTube video: _https://youtu.be/3ma5YJTLYCo_
 
 ## Project areas
 
