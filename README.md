@@ -2,6 +2,11 @@
 
 A multi-protocol RC transmitter project built around an ESP32 DevKit. The firmware supports BLE XInput, Wi-Fi/MQTT, ESP-NOW, and nRF24L01+ transmission modes, with companion receiver projects, a live MQTT telemetry dashboard, and custom KiCad hardware.
 
+
+## Video
+
+YouTube video: _Coming Soon._
+
 ## Project areas
 
 - [ESP32 transmitter firmware and Wokwi configuration](./transmitter_esp32/)
@@ -41,10 +46,6 @@ The enclosure STEP model is available on [GrabCAD](https://grabcad.com/library/e
 ## Firmware configuration
 
 Copy `transmitter_esp32/include/secrets.example.h` to `transmitter_esp32/include/secrets.h` and set your local Wi-Fi and peer configuration. `secrets.h` is ignored by Git; do not commit credentials.
-
-## Video
-
-YouTube video: _Add the video link here._
 
 ## License
 
